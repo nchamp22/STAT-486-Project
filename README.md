@@ -169,7 +169,7 @@ This pipeline is meaningfully different because both the model-training procedur
 
 All model comparisons should use the same local validation design whenever possible.
 
-Our primary local evaluation will use a fixed training-validation split with `random_state=42`. The model will be trained only on the training portion, and performance will be measured on the held-out validation portion using log-RMSE.
+Our primary local evaluation will use a fixed training-validation split with `random_state=307`. The model will be trained only on the training portion, and performance will be measured on the held-out validation portion using log-RMSE.
 
 Cross-validation may also be used during model development, but the test data will not be used for model selection.
 
@@ -220,6 +220,8 @@ This analysis will help us determine whether a better overall score reflects con
 STAT-486-Project/
 ├── README.md
 ├── .gitignore
+├── pyproject.toml
+├── uv.lock
 ├── data/
 │   └── raw/
 │       └── .gitkeep
@@ -237,8 +239,8 @@ Raw Kaggle data and generated submission files are excluded from Git when approp
 2. Join the Kaggle competition.
 3. Download the competition files.
 4. Place the files in `data/raw/`.
-5. Install the required Python packages.
-6. Run the notebooks from top to bottom.
+5. Install uv if needed, then run `uv sync --locked` from the repository root.
+6. Run the notebook using the commands in the [December 3 checkpoint](#december-3-checkpoint-code-and-results-draft).
 
 Example:
 
@@ -292,6 +294,7 @@ To manage these risks, we will use fixed seeds, consistent validation, simple re
 | November 5, 2026 | Data and reference result | Complete |
 | November 12, 2026 | First full pipeline and Kaggle submission | Complete |
 | November 19, 2026 | Evidence and interpretation | Complete |
+| December 3, 2026 | Code and results draft | Complete |
 | Late November 2026 | Error analysis and model refinement | In progress |
 | December 8 or 10, 2026 | Class presentation | Upcoming |
 | December 10, 2026 | Final repository submission | Upcoming |
@@ -332,7 +335,7 @@ No additional data need to be collected. Future cleaning will include missing-va
 
 We use log-RMSE because it matches the Kaggle competition metric and reduces the disproportionate influence of very expensive homes.
 
-For the initial result, we used a fixed 80/20 training-validation split with `random_state=42`.
+For the initial result, we used a fixed 80/20 training-validation split with `random_state=307`.
 
 The split produced:
 
@@ -504,6 +507,8 @@ Our next steps are to:
 
 These comparisons will help separate the effect of model choice from the effect of feature engineering and strengthen the conclusions we can draw from the project.
 
+---
+
 ## December 3 Checkpoint: Code and Results Draft
 
 **Draft:** [Working investigation notebook](working_investigation.ipynb)
@@ -516,6 +521,17 @@ These comparisons will help separate the effect of model choice from the effect 
 **Main result:** Gradient boosting with engineered features scored better on both local validation and Kaggle. The public Kaggle error dropped by about 5%.
 
 **Known gap:** We changed the model and added features at the same time, so we don't know how much each change helped.
+
+### Valid Kaggle submissions
+
+Both completed runs are listed on the [Kaggle submissions page](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/submissions). Kaggle does not provide a separate link for each run in our view.
+
+| Pipeline | Submission file | Submitted by | Public log-RMSE |
+|---|---|---|---:|
+| Random forest | `rf_submission.csv` | Noah Champagne | 0.13960 |
+| Gradient boosting | `gradient_boosting_submission.csv` | Chase Nielsen | 0.13263 |
+
+The random-forest entry here is the run scored `0.13960`, not the earlier run with the same filename scored `0.14381`.
 
 ### How to rerun
 
@@ -531,3 +547,6 @@ uv run --locked python -m nbconvert --to notebook --execute \
   --output-dir=outputs \
   --output=working_investigation_executed.ipynb \
   working_investigation.ipynb
+```
+
+We verified that this run generates both `outputs/rf_submission.csv` and `outputs/gradient_boosting_submission.csv`. It also saves an executed notebook with validation results at `outputs/working_investigation_executed.ipynb` without overwriting the draft. The environment is defined by the committed [pyproject.toml](pyproject.toml) and [uv.lock](uv.lock).
