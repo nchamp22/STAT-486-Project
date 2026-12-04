@@ -503,3 +503,31 @@ Our next steps are to:
 8. Prepare final tables and figures for the report and presentation.
 
 These comparisons will help separate the effect of model choice from the effect of feature engineering and strengthen the conclusions we can draw from the project.
+
+## December 3 Checkpoint: Code and Results Draft
+
+**Draft:** [Working investigation notebook](working_investigation.ipynb)
+
+| Pipeline | Local validation log-RMSE | Public Kaggle log-RMSE |
+|---|---:|---:|
+| Random forest | 0.15297 | 0.13960 |
+| Gradient boosting with engineered features | 0.135221 | 0.13263 |
+
+**Main result:** Gradient boosting with engineered features scored better on both local validation and Kaggle. The public Kaggle error dropped by about 5%.
+
+**Known gap:** We changed the model and added features at the same time, so we don't know how much each change helped.
+
+### How to rerun
+
+Place `train.csv` and `test.csv` in `data/raw/`. From the repo root, run:
+
+```bash
+uv sync --locked
+mkdir -p outputs
+uv run --locked python -m ipykernel install --sys-prefix --name stat486-house-prices
+uv run --locked python -m nbconvert --to notebook --execute \
+  --ExecutePreprocessor.kernel_name=stat486-house-prices \
+  --ExecutePreprocessor.timeout=1800 \
+  --output-dir=outputs \
+  --output=working_investigation_executed.ipynb \
+  working_investigation.ipynb

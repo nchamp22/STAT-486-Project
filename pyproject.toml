@@ -1,0 +1,11 @@
+[project]
+name = "stat-486-project"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "nbconvert>=7.17.2",
+    "numpy>=2.4.6",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.9.1",
+]
