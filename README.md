@@ -20,6 +20,8 @@ We are building two meaningfully different, reproducible machine-learning pipeli
 
 The project emphasizes careful preprocessing, leakage prevention, reproducibility, and interpretation rather than leaderboard rank alone.
 
+[Read the final project report](report.md)
+
 ## Research question and purpose
 
 ### Primary research question
